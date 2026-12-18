@@ -1,0 +1,644 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark light;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  max-width: 100%;
+  transition: background-color var(--dur-backdrop) var(--ease-in-out), color var(--dur-backdrop) var(--ease-in-out);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  max-width: 100%;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  transition: background-color var(--dur-backdrop) var(--ease-in-out), color var(--dur-backdrop) var(--ease-in-out);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--atmo-highlight);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--atmo-dominant);
+  color: var(--color-text-primary);
+}
+
+/* Slim, theme-aware scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--atmo-highlight) 38%, transparent) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+  background-color: color-mix(in srgb, var(--atmo-highlight) 34%, transparent);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: color-mix(in srgb, var(--atmo-highlight) 58%, transparent);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Skip link */
+.hos-skip {
+  position: fixed;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--atmo-highlight);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-raised);
+  color: var(--color-text-primary);
+  font-size: 13px;
+  transform: translateY(-160%);
+  transition: transform var(--dur-micro) var(--ease-out);
+}
+
+.hos-skip:focus {
+  transform: none;
+}
+
+/* Shared editorial reveal utility */
+.hos-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out) calc(var(--stagger, 0) * 75ms),
+    transform var(--dur-reveal) var(--ease-out) calc(var(--stagger, 0) * 75ms);
+}
+
+.hos-reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Underlined editorial link */
+.hos-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--atmo-border);
+  background: transparent;
+  color: var(--atmo-highlight);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition:
+    color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out);
+}
+
+.hos-link:hover {
+  color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+.hos-link:active,
+.hero-primary-btn:active,
+.enter-cta:active,
+.closing-cta:active,
+.browse-toggle:active,
+.deck-btn:active,
+.search-submit:active,
+.explore-platform-btn:active {
+  transform: scale(0.98);
+}
+
+/* Ghost pill used across the platform for secondary actions */
+.hos-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 15px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  color: var(--color-text-secondary);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition:
+    color var(--dur-micro) var(--ease-out),
+    border-color var(--dur-micro) var(--ease-out),
+    background var(--dur-micro) var(--ease-out),
+    transform var(--dur-micro) var(--ease-out);
+}
+
+.hos-pill:hover {
+  color: var(--color-text-primary);
+  border-color: var(--atmo-highlight);
+  background: color-mix(in srgb, var(--atmo-dominant) 18%, var(--color-surface));
+  transform: translateY(-1px);
+}
+
+.hos-pill:active {
+  transform: scale(0.97);
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.38);
+}
+
+.hos-pill:disabled,
+.hos-pill[aria-disabled='true'] {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hos-pill[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.hos-pill.on,
+.hos-pill[aria-pressed='true'] {
+  color: var(--atmo-on-accent);
+  border-color: var(--atmo-highlight);
+  background: var(--atmo-dominant);
+}
+
+/* Small uppercase editorial label */
+.hos-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--atmo-highlight);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hos-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+/* Shared film grain layer */
+.hos-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
+  animation: hos-grain-shift 7s steps(6) infinite;
+}
+
+/* Fine editorial grid used behind sparse sections */
+.hos-grid-lines {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 20%, transparent 78%);
+}
+
+/* Marquee strip */
+.hos-marquee {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  background: color-mix(in srgb, var(--color-surface) 42%, transparent);
+}
+
+.hos-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 0;
+  animation: hos-marquee 42s linear infinite;
+  will-change: transform;
+}
+
+.hos-marquee:hover .hos-marquee-track {
+  animation-play-state: paused;
+}
+
+.hos-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: none;
+}
+
+.hos-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 26px;
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+  white-space: nowrap;
+}
+
+.hos-marquee-item::after {
+  content: '✳';
+  color: var(--atmo-highlight);
+  font-size: 11px;
+  opacity: 0.9;
+}
+
+.hos-marquee-item em {
+  color: var(--atmo-headline);
+  font-style: italic;
+}
+
+@keyframes hos-marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes hos-grain-shift {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-2%, 1%); }
+  40% { transform: translate(1%, -2%); }
+  60% { transform: translate(-1%, 2%); }
+  80% { transform: translate(2%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes hos-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -12px, 0) rotate(1.5deg); }
+}
+
+@keyframes hos-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.06); }
+}
+
+@keyframes hos-spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes hos-shimmer {
+  to { background-position: -220% 0; }
+}
+
+/* Custom cursor — native pointer is hidden only when the fine-pointer
+   enhancement has actually mounted, so keyboard/touch users keep defaults. */
+@media (any-hover: hover) and (any-pointer: fine) {
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  .has-custom-cursor input,
+  .has-custom-cursor textarea,
+  .has-custom-cursor select,
+  .has-custom-cursor [contenteditable='true'] {
+    cursor: auto !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hos-reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hos-marquee-track,
+  .hos-grain {
+    animation: none !important;
+  }
+}
+
+/* Scroll-linked conveyor: the action drives the transform, not the keyframes. */
+.hos-conveyor {
+  overflow: clip;
+}
+
+.hos-conveyor .hos-marquee-track {
+  animation: none !important;
+}
+
+/* ---- Design pass 3: scroll-linked rails, heading rhythm ---- */
+.hos-scroll-linked {
+  scroll-snap-type: none !important;
+  scroll-behavior: auto !important;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+  font-kerning: normal;
+}
+
+/* Tactile press & focus feedback across semantic buttons */
+button:not(:disabled) {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 200ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active {
+    transform: none;
+  }
+}
+
+/* ---- Supergod pass: shared micro-interactions ---- */
+::selection {
+  background: color-mix(in srgb, var(--atmo-highlight) 38%, transparent);
+  color: var(--color-text-primary);
+}
+
+/* Press feedback. `scale` is separate from `transform`, so hover lifts and
+   magnetic offsets on the same control are left alone. */
+button:not(:disabled):not(.carousel-card):active,
+a[class]:active {
+  scale: 0.97;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled):active,
+  a[class]:active {
+    scale: none;
+  }
+}
+
+
+/* ---- Superfinale: living atmosphere ---- */
+/* Every atmosphere token is a registered colour (tokens.css), so the document
+   root can ease them. Anything that reads a token follows along. */
+:root {
+  transition:
+    background-color var(--dur-backdrop) var(--ease-in-out),
+    color var(--dur-backdrop) var(--ease-in-out),
+    --atmo-intensity 900ms var(--ease-out),
+    --color-background var(--atmo-dur) var(--atmo-ease),
+    --color-surface var(--atmo-dur) var(--atmo-ease),
+    --color-surface-raised var(--atmo-dur) var(--atmo-ease),
+    --color-text-primary var(--atmo-dur) var(--atmo-ease),
+    --color-text-secondary var(--atmo-dur) var(--atmo-ease),
+    --color-text-muted var(--atmo-dur) var(--atmo-ease),
+    --color-border var(--atmo-dur) var(--atmo-ease),
+    --color-border-subtle var(--atmo-dur) var(--atmo-ease),
+    --color-glass var(--atmo-dur) var(--atmo-ease),
+    --atmo-dominant var(--atmo-dur) var(--atmo-ease),
+    --atmo-secondary var(--atmo-dur) var(--atmo-ease),
+    --atmo-highlight var(--atmo-dur) var(--atmo-ease),
+    --cursor-glow var(--atmo-dur) var(--atmo-ease),
+    --cursor-core var(--atmo-dur) var(--atmo-ease),
+    --atmo-headline var(--atmo-dur) var(--atmo-ease),
+    --atmo-border var(--atmo-dur) var(--atmo-ease),
+    --atmo-glow var(--atmo-dur) var(--atmo-ease),
+    --atmo-tint var(--atmo-dur) var(--atmo-ease),
+    --atmo-scrim var(--atmo-dur) var(--atmo-ease),
+    --atmo-on-accent var(--atmo-dur) var(--atmo-ease);
+}
+
+/* A quiet field of the record's own colour behind every page. */
+.hos-atmo-field {
+  position: fixed;
+  inset: -12vmax;
+  z-index: var(--z-base);
+  pointer-events: none;
+  opacity: calc(0.55 * var(--atmo-intensity));
+  background:
+    radial-gradient(ellipse 46vw 38vw at 16% 12%, var(--atmo-glow), transparent 68%),
+    radial-gradient(ellipse 52vw 44vw at 88% 78%, color-mix(in srgb, var(--atmo-dominant) 22%, transparent), transparent 70%),
+    radial-gradient(ellipse 30vw 26vw at 62% 30%, color-mix(in srgb, var(--atmo-highlight) 9%, transparent), transparent 72%);
+  animation: hos-atmo-drift 46s var(--ease-in-out) infinite alternate;
+  will-change: transform;
+}
+
+html[data-atmo-shift] { --atmo-intensity: 1.55; }
+html[data-atmo-shift] .hos-grain { opacity: 0.07; }
+.hos-grain { transition: opacity 900ms var(--ease-out); }
+
+@keyframes hos-atmo-drift {
+  from { transform: translate3d(-2%, -1.5%, 0) scale(1); }
+  to { transform: translate3d(2.5%, 2%, 0) scale(1.06); }
+}
+
+/* ---- Superfinale: view transitions ---- */
+@view-transition { navigation: auto; }
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 420ms;
+  animation-timing-function: var(--ease-out);
+}
+
+::view-transition-group(album-art) {
+  animation-duration: 620ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(album-art),
+::view-transition-new(album-art) {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  overflow: clip;
+  border-radius: var(--radius-md);
+}
+
+/* Animated statistic */
+.hos-count { font-variant-numeric: tabular-nums; }
+
+/* Screen-reader-only helper */
+.hos-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --atmo-dur: 1ms; }
+  .hos-atmo-field { animation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
+
+@media (max-width: 760px) {
+  .hos-atmo-field { animation: none; opacity: 0.4; }
+}
+
+
+/* ---- Goduniverse: shared control states ---- */
+html {
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+}
+
+button,
+[role='button'],
+a {
+  touch-action: manipulation;
+}
+
+/* One disabled treatment everywhere: quieter, and it no longer answers the press. */
+button:disabled,
+[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+button:disabled:not([class*='skel']) {
+  opacity: 0.45;
+}
+
+/* A control that is working keeps its width and says so. */
+[aria-busy='true'] {
+  cursor: progress;
+}
+
+/* Numbers that change in place should not shift their neighbours. */
+time,
+.hos-count,
+[data-numeric] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fingers need a larger target than a pointer does. */
+@media (pointer: coarse) {
+  .hos-pill {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-border: color-mix(in srgb, var(--color-text-primary) 46%, transparent);
+    --color-border-subtle: color-mix(in srgb, var(--color-text-primary) 28%, transparent);
+  }
+
+  :focus-visible {
+    outline-width: 3px;
+  }
+}
+
+/* Shown only if the house takes more than a moment to open. */
+.hos-boot {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 0;
+  color: var(--color-text-muted);
+  font: 500 10px/1.4 var(--font-mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: hos-boot-in 400ms var(--ease-out) 600ms forwards;
+}
+.hos-boot-wave { display: flex; height: 26px; align-items: center; gap: 4px; }
+.hos-boot-wave i { width: 3px; height: 18px; border-radius: 99px; background: var(--atmo-highlight); transform-origin: center; animation: hos-boot-wave 760ms var(--ease-in-out) infinite alternate; }
+.hos-boot-wave i:nth-child(2), .hos-boot-wave i:nth-child(4) { animation-delay: 130ms; }
+.hos-boot-wave i:nth-child(3) { height: 25px; animation-delay: 260ms; }
+@keyframes hos-boot-wave { to { transform: scaleY(.35); opacity: .5; } }
+@media (prefers-reduced-motion: reduce) {
+  .hos-boot, .hos-boot-wave i { animation: none; opacity: 1; }
+}
+@keyframes hos-boot-in { to { opacity: 1; } }
+
+/* Not-found and error pages (rendered outside the Svelte app). */
+.hos-plain {
+  display: grid;
+  place-content: center;
+  justify-items: start;
+  gap: 14px;
+  min-height: 100dvh;
+  padding: var(--gutter);
+}
+.hos-plain h1 { margin: 0; font: 400 var(--text-2xl)/1.05 var(--font-display); text-wrap: balance; }
+.hos-plain p { margin: 0; max-width: 46ch; color: var(--color-text-secondary); }
+.hos-plain-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.hos-plain-actions a,
+.hos-plain-actions button {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: none;
+  color: var(--color-text-primary);
+  font: 500 14px/44px var(--font-sans);
+  cursor: pointer;
+}
+.hos-plain-actions .primary { border-color: var(--atmo-border); background: var(--atmo-dominant); color: var(--atmo-on-accent); }

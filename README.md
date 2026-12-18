@@ -45,4 +45,3 @@ npm run build
 ```
 
 The Supabase security advisor intentionally flags the exact private-handle lookup as a `SECURITY DEFINER` function. It returns only a matching account's UUID, handle, and privacy flag to authenticated users, rejects blocked targets, and does not expose the account's profile details. A private internal rate-limit table has RLS enabled with no client policies by design.
-

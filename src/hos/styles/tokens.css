@@ -1,0 +1,130 @@
+/*
+ * Atmosphere tokens are registered as real colours. An unregistered custom
+ * property cannot be interpolated, so a new album used to snap the whole room
+ * to its palette. Registered, every surface, glow, border and gradient that
+ * reads these tokens eases between atmospheres (see the :root transition in
+ * global.css).
+ */
+@property --color-background { syntax: '<color>'; inherits: true; initial-value: #0e1720; }
+@property --color-surface { syntax: '<color>'; inherits: true; initial-value: #16232e; }
+@property --color-surface-raised { syntax: '<color>'; inherits: true; initial-value: #1e303e; }
+@property --color-text-primary { syntax: '<color>'; inherits: true; initial-value: #edf3f7; }
+@property --color-text-secondary { syntax: '<color>'; inherits: true; initial-value: #b5c5d0; }
+@property --color-text-muted { syntax: '<color>'; inherits: true; initial-value: #7f94a2; }
+@property --color-border { syntax: '<color>'; inherits: true; initial-value: rgba(237, 243, 247, 0.15); }
+@property --color-border-subtle { syntax: '<color>'; inherits: true; initial-value: rgba(237, 243, 247, 0.08); }
+@property --color-glass { syntax: '<color>'; inherits: true; initial-value: rgba(237, 243, 247, 0.07); }
+@property --atmo-dominant { syntax: '<color>'; inherits: true; initial-value: #245889; }
+@property --atmo-secondary { syntax: '<color>'; inherits: true; initial-value: #0c1c2d; }
+@property --atmo-highlight { syntax: '<color>'; inherits: true; initial-value: #7fb2d8; }
+@property --cursor-glow { syntax: '<color>'; inherits: true; initial-value: #7fb2d8; }
+@property --cursor-core { syntax: '<color>'; inherits: true; initial-value: #eef3f7; }
+@property --atmo-headline { syntax: '<color>'; inherits: true; initial-value: #eef3f7; }
+@property --atmo-border { syntax: '<color>'; inherits: true; initial-value: rgba(127, 178, 216, 0.28); }
+@property --atmo-glow { syntax: '<color>'; inherits: true; initial-value: rgba(36, 88, 137, 0.26); }
+@property --atmo-tint { syntax: '<color>'; inherits: true; initial-value: rgba(10, 23, 36, 0.74); }
+@property --atmo-scrim { syntax: '<color>'; inherits: true; initial-value: rgba(8, 16, 25, 0.68); }
+@property --atmo-on-accent { syntax: '<color>'; inherits: true; initial-value: #f4f8fc; }
+@property --atmo-intensity { syntax: '<number>'; inherits: true; initial-value: 1; }
+
+:root {
+  /* Core Surfaces & Ink */
+  --color-background: #0e1720;
+  --color-surface: #16232e;
+  --color-surface-raised: #1e303e;
+  --color-surface-soft: rgba(237, 243, 247, 0.04);
+  --color-text-primary: #edf3f7;
+  --color-text-secondary: #b5c5d0;
+  --color-text-muted: #7f94a2;
+  --color-border: rgba(237, 243, 247, 0.15);
+  --color-border-subtle: rgba(237, 243, 247, 0.08);
+  --color-border-strong: rgba(237, 243, 247, 0.28);
+  --color-glass: rgba(237, 243, 247, 0.07);
+
+  /* Contextual Album Atmosphere (defaults to SZA's SOS / open-water blue) */
+  --atmo-dominant: #245889;
+  --atmo-secondary: #0c1c2d;
+  --atmo-highlight: #7fb2d8;
+  --cursor-glow: #7fb2d8;
+  --cursor-core: #eef3f7;
+  --atmo-headline: #eef3f7;
+  --atmo-border: rgba(127, 178, 216, 0.28);
+  --atmo-glow: rgba(36, 88, 137, 0.26);
+  --atmo-tint: rgba(10, 23, 36, 0.74);
+  --atmo-scrim: rgba(8, 16, 25, 0.68);
+  --atmo-on-accent: #f4f8fc;
+
+  /* Typography */
+  --font-display: 'GT Walsheim', 'SF Pro Display', 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'SF Pro Text', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Type Scale */
+  --text-3xs: clamp(0.6rem, 0.58rem + 0.08vw, 0.65rem);
+  --text-2xs: clamp(0.66rem, 0.64rem + 0.1vw, 0.72rem);
+  --text-xs: clamp(0.72rem, 0.7rem + 0.12vw, 0.78rem);
+  --text-sm: clamp(0.84rem, 0.81rem + 0.16vw, 0.92rem);
+  --text-base: clamp(0.95rem, 0.92rem + 0.18vw, 1.04rem);
+  --text-lg: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+  --text-xl: clamp(1.45rem, 1.25rem + 0.9vw, 2rem);
+  --text-2xl: clamp(2.1rem, 1.6rem + 2.2vw, 3.4rem);
+  --text-3xl: clamp(2.7rem, 1.9rem + 3.6vw, 5rem);
+  --text-hero: clamp(3.65rem, 3rem + 6.3vw, 8rem);
+  --text-mega: clamp(5rem, 4rem + 9vw, 12rem);
+
+  /* Motion Language */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-linear: linear;
+  --dur-micro: 200ms;
+  --dur-base: 380ms;
+  --dur-accent: 650ms;
+  --dur-type: 780ms;
+  --dur-backdrop: 850ms;
+  --dur-reveal: 540ms;
+  --dur-scene: 1100ms;
+
+  /* Layout, Elevation & Detail */
+  --radius-xs: 5px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+  --container-max: 1440px;
+  --container-wide: 1680px;
+  --gutter: clamp(20px, 5vw, 84px);
+  --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.24);
+  --shadow-lift: 0 26px 70px rgba(0, 0, 0, 0.4);
+  --shadow-deep: 0 40px 120px rgba(0, 0, 0, 0.55);
+  --hairline: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  --grid-line: color-mix(in srgb, var(--color-text-primary) 7%, transparent);
+
+  /* Motion hierarchy (micro / base / accent / scene) */
+  --spring-soft: linear(0, 0.009, 0.035 2.1%, 0.141 4.4%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
+  --atmo-ease: cubic-bezier(0.45, 0, 0.2, 1);
+  --atmo-dur: 1100ms;
+
+  /* Layer system — one scale for the whole app */
+  --z-base: 0;
+  --z-atmosphere: 1;
+  --z-content: 2;
+  --z-sticky: 30;
+  --z-nav: 35;
+  --z-player: 60;
+  --z-overlay: 300;
+  --z-modal: 400;
+  --z-command: 430;
+  --z-toast: 450;
+
+  /* Sonic circuit */
+  --route-idle: color-mix(in srgb, var(--color-text-primary) 20%, transparent);
+  --route-live: var(--atmo-highlight);
+  --route-width: 1.5px;
+  --node-halo: color-mix(in srgb, var(--atmo-highlight) 30%, transparent);
+
+  /* Feed */
+  --feed-measure: 62ch;
+  --feed-rule: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+}

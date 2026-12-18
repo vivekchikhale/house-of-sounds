@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10120f">
+  <title>House of Sounds — open the listening room</title>
+  <style>
+    :root{color-scheme:dark;--bg:#10120f;--panel:#171a16;--ink:#f2f0e8;--muted:#a6a79e;--line:#383b34;--gold:#d9c8a2;--green:#a9b6a1}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 78% 10%,#343b2c 0,transparent 35%),radial-gradient(ellipse at 8% 75%,#29312b 0,transparent 32%),var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif}
+    header{max-width:1180px;margin:auto;padding:28px 30px;border-bottom:1px solid #ffffff18;display:flex;justify-content:space-between;align-items:center}.brand{font:13px/1.2 Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}.status{font:11px/1 monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--green)}.status:before{content:"";display:inline-block;width:7px;height:7px;margin-right:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #a9b6a1a0}
+    main{max-width:1180px;margin:0 auto;padding:clamp(48px,9vw,112px) 30px 80px}.eyebrow{font:11px/1.2 monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}h1{font:400 clamp(50px,9vw,104px)/.96 Georgia,"Times New Roman",serif;letter-spacing:-.04em;max-width:800px;margin:24px 0}h1 em{color:var(--gold);font-weight:400}.intro{max-width:590px;color:var(--muted);font-size:17px}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:840px;margin-top:52px}.card{padding:28px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#ffffff08,var(--panel) 58%);transition:transform .22s ease,border-color .22s ease,background .22s ease}.card:hover{transform:translateY(-4px);border-color:#d9c8a26b;background:linear-gradient(145deg,#d9c8a214,var(--panel) 60%)}.card h2{margin:14px 0 7px;font:400 27px/1.15 Georgia,serif}.card p{min-height:52px;color:var(--muted);font-size:14px}.btn{display:inline-flex;align-items:center;gap:12px;margin-top:14px;padding:12px 16px;border:1px solid var(--gold);border-radius:6px;color:#171812;background:var(--gold);text-decoration:none;font-size:13px;font-weight:600;transition:transform .18s ease,filter .18s ease}.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}.btn.secondary{background:transparent;color:var(--ink);border-color:#ffffff40}.note{max-width:840px;margin-top:24px;color:#85877e;font-size:12px}.arrow{font-size:18px;line-height:1}
+    @media(max-width:640px){header{padding:22px 20px}.status{font-size:9px}main{padding:60px 20px}.cards{grid-template-columns:1fr;margin-top:38px}.card p{min-height:0}h1{font-size:clamp(52px,15vw,76px)}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header><div class="brand">House of Sounds</div><div class="status">Live on the internet</div></header>
+  <main>
+    <div class="eyebrow">A home for the records that stay with you</div>
+    <h1>Find your next<br><em>favourite record.</em></h1>
+    <p class="intro">Discover music, keep a listening diary, and find people who hear the world a little like you do.</p>
+    <section class="cards" aria-label="Choose how to open House of Sounds">
+      <article class="card"><div class="eyebrow">The shared listening room</div><h2>Open the live site</h2><p>Browse from anywhere. Explore as a guest, or create an account to save, share, and sync your listening life.</p><a class="btn" href="https://house-of-sounds.vercel.app/">Visit House of Sounds <span class="arrow" aria-hidden="true">↗</span></a></article>
+      <article class="card"><div class="eyebrow">Your local preview</div><h2>Try it on this PC</h2><p>Use the complete app with a local development server. The included launcher opens it in Brave, Chrome, or your default browser.</p><a class="btn secondary" href="./Open%20House%20of%20Sounds.bat">Download the Windows launcher <span class="arrow" aria-hidden="true">↓</span></a></article>
+    </section>
+    <p class="note">The live app is hosted publicly on Vercel. The Windows launcher is a private preview on this computer; keep its server window open while using it. Email confirmation and recovery links need the production redirect URLs added in Supabase Auth — see <strong>Launch guide.md</strong>.</p>
+  </main>
+</body>
+</html>

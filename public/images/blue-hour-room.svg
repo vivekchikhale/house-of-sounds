@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="90" y1="20" x2="635" y2="408" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101E2C"/><stop offset=".5" stop-color="#254E70"/><stop offset="1" stop-color="#10202E"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="85" y1="72" x2="352" y2="365" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#9EC7DF" stop-opacity=".32"/><stop offset="1" stop-color="#1B364B" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="record" x1="355" y1="70" x2="608" y2="366" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#31485D"/><stop offset="1" stop-color="#111A24"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0" cy="0" r="1" gradientTransform="matrix(0 88 -88 0 470 154)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EFF4EB"/><stop offset=".64" stop-color="#A9CEDD"/><stop offset="1" stop-color="#75A4C0"/>
+    </radialGradient>
+    <pattern id="grooves" width="15" height="15" patternUnits="userSpaceOnUse">
+      <circle cx="7.5" cy="7.5" r="6.5" stroke="#C7D8E2" stroke-opacity=".15"/>
+    </pattern>
+  </defs>
+  <rect width="720" height="440" rx="18" fill="url(#sky)"/>
+  <path d="M0 315 85 283l56 19 57-37 57 30 77-49 72 58 57-22 83 38 67-28 109 38v110H0V315Z" fill="#111C27" opacity=".87"/>
+  <path d="M64 44h304v327H64z" fill="url(#glass)" stroke="#D5E8F2" stroke-opacity=".46"/>
+  <path d="M165 44v327M266 44v327M64 153h304M64 262h304" stroke="#D5E8F2" stroke-opacity=".26"/>
+  <path d="m90 371 111-152 78 152M283 371l51-81 34 41" stroke="#D2E7F2" stroke-opacity=".46" stroke-width="2"/>
+  <path d="M390 372a136 136 0 1 1 272 0" fill="url(#record)" stroke="#A6C4D7" stroke-opacity=".28"/>
+  <path d="M390 372a136 136 0 1 1 272 0" fill="url(#grooves)"/>
+  <circle cx="526" cy="236" r="58" fill="url(#moon)"/>
+  <circle cx="526" cy="236" r="4" fill="#15293A"/>
+  <path d="M409 71c44-25 87-36 129-34" stroke="#DCEBF2" stroke-opacity=".36" stroke-width="2" stroke-linecap="round"/>
+  <path d="M78 399h556" stroke="#D4E5EF" stroke-opacity=".2"/>
+  <path d="M79 410h174" stroke="#9EC7DF" stroke-opacity=".58" stroke-width="2"/>
+</svg>
